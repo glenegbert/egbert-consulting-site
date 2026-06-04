@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egbert Consulting — Software, automation & AI for small businesses & nonprofits in Central Colorado</title>
+<meta name="description" content="Egbert Consulting helps small businesses and nonprofits in Central Colorado get more out of their software. Less work. Clearer numbers. More revenue. Serving Salida, Buena Vista, Leadville, Cañon City, Gunnison, and Alamosa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #1a2332;
+    --text-soft: #4a5568;
+    --text-mute: #718096;
+    --accent: #1e3a5f;
+    --accent-hover: #122847;
+    --bg: #ffffff;
+    --bg-soft: #f7f9fb;
+    --border: #e2e8f0;
+    --max: 880px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section { padding: 64px 0; }
+  section.bg-soft { background: var(--bg-soft); }
+  section.divider-top { border-top: 1px solid var(--border); }
+
+  /* Hero */
+  .hero { padding: 80px 0 72px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero .brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .hero .sub {
+    font-size: 18px;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+    max-width: 520px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .hero-photo {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+  .hero-photo-caption {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--text-mute);
+    text-align: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 16px;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-copy .btn-icon {
+    font-size: 18px;
+    line-height: 1;
+    opacity: 0.85;
+  }
+  .btn-copy.copied {
+    background: #16a34a;
+  }
+  .btn-copy.copied .btn-icon::before { content: "✓"; }
+  .btn-copy.copied .btn-icon { font-size: 16px; }
+  .phone {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .phone:hover { color: var(--accent); }
+  .or { color: var(--text-mute); font-size: 15px; }
+
+  /* Section headings */
+  h2 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .section-lead {
+    font-size: 17px;
+    color: var(--text-soft);
+    margin-bottom: 36px;
+    max-width: 600px;
+  }
+
+  /* Services - grouped */
+  .service-group {
+    margin-bottom: 40px;
+  }
+  .service-group:last-child { margin-bottom: 0; }
+  .service-group h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .service-group-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+  }
+  .service h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .service p {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Free consult */
+  .cta-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 40px 32px;
+  }
+  .cta-block .quote {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .cta-block p {
+    color: var(--text-soft);
+    margin-bottom: 24px;
+  }
+
+  /* Service area */
+  .area-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+  }
+  .area-list .county {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+  .area-list .towns {
+    color: var(--text-soft);
+    font-size: 15px;
+  }
+  .area-note {
+    color: var(--text-mute);
+    font-size: 14px;
+    margin-top: 24px;
+  }
+
+  /* About */
+  .about-bio p {
+    color: var(--text-soft);
+    margin-bottom: 16px;
+    line-height: 1.7;
+    max-width: 680px;
+  }
+  .about-bio p:last-child { margin-bottom: 0; }
+
+  /* Final CTA */
+  .final-cta { text-align: center; }
+  .final-cta h2 { margin-bottom: 28px; }
+  .final-cta .cta-row { justify-content: center; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    color: var(--text-mute);
+    font-size: 14px;
+    text-align: center;
+  }
+  footer a { color: var(--text-soft); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  footer .footer-row { margin-bottom: 8px; }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .hero { padding: 56px 0 48px; }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    .hero-grid .hero-content { order: 2; }
+    .hero-grid .hero-photo-wrap { order: 1; max-width: 200px; margin: 0 auto; }
+    .hero h1 { font-size: 34px; }
+    .hero .sub { font-size: 16px; margin-left: auto; margin-right: auto; }
+    .hero .cta-row { justify-content: center; }
+    section { padding: 48px 0; }
+    h2 { font-size: 24px; }
+    .service-group-items { grid-template-columns: 1fr; gap: 20px; }
+    .area-list { grid-template-columns: 1fr; }
+    .cta-block { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="brand">Egbert Consulting</div>
+        <h1>Less work.<br>Clearer numbers.<br>More revenue.</h1>
+        <p class="sub">Software, automation & AI for small businesses & nonprofits in Central Colorado.</p>
+        <div class="cta-row">
+          <button class="btn btn-copy" data-copy="glen@egbertconsulting.com">
+            <span class="btn-label">glen@egbertconsulting.com</span>
+            <span class="btn-icon" aria-hidden="true">⧉</span>
+          </button>
+          <span class="or">or call</span>
+          <a class="phone" href="tel:+17192075376">(719) 207-5376</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img src="headshot.jpg" alt="Glen Egbert" class="hero-photo">
+        <div class="hero-photo-caption">Glen Egbert</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="bg-soft divider-top">
+  <div class="container">
+    <h2>What we do</h2>
+    <p class="section-lead">We help small businesses and nonprofits in Central Colorado get more out of the software they already use — and bring in new tools where it makes sense.</p>
+
+    <div class="service-group">
+      <h3>Make work easier</h3>
+      <div class="service-group-items">
+        <div class="service">
+          <h4>Workflow automation</h4>
+          <p>Stop doing repetitive tasks by hand. We connect your tools so they talk to each other — appointment reminders, follow-up emails, data entry, reporting — and your time goes back to running the business.</p>
+        </div>
+        <div class="service">
+          <h4>Software setup & training</h4>
+          <p>Get your scheduling, booking, POS, or other business software set up right — and trained to use it. We figure out what's slowing you down, fix it, and document the new setup so you can run it yourself.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-group">
+      <h3>Understand your business</h3>
+      <div class="service-group-items">
+        <div class="service">
+          <h4>Custom dashboards</h4>
+          <p>See how your business is actually running. Simple, focused dashboards that pull your scheduling, sales, customer, and operations data into one place so you can make decisions with real numbers.</p>
+        </div>
+        <div class="service">
+          <h4>Tech project management</h4>
+          <p>Hiring a software vendor or building something custom? We help you scope the project, evaluate vendors, manage the build, and make sure what gets delivered actually works for your business.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-group">
+      <h3>Grow revenue</h3>
+      <div class="service-group-items">
+        <div class="service">
+          <h4>Google Business Profile optimization</h4>
+          <p>Move up in local search. We optimize your GBP, set up review collection, manage photos, and make sure you show up when locals search for your services.</p>
+        </div>
+        <div class="service">
+          <h4>AI training for small business</h4>
+          <p>Use AI to do the work you don't have time for — drafting customer emails, summarizing meetings, organizing notes, researching, writing posts. Practical training, no jargon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider-top">
+  <div class="container">
+    <h2>The free consult</h2>
+    <div class="cta-block">
+      <p class="quote">Bring whatever you want a fresh set of eyes on — your website, scheduling tool, Google profile, workflows, financial dashboard, anything. Forty-five minutes, no charge.</p>
+      <p>You leave with a written proposal: <strong>3 specific project ideas, each with what it would cost.</strong> No pressure, no upsell. If nothing fits, you got a free outside opinion.</p>
+      <div class="cta-row">
+        <button class="btn btn-copy" data-copy="glen@egbertconsulting.com">
+          <span class="btn-label">glen@egbertconsulting.com</span>
+          <span class="btn-icon" aria-hidden="true">⧉</span>
+        </button>
+        <span class="or">or call</span>
+        <a class="phone" href="tel:+17192075376">(719) 207-5376</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-soft divider-top">
+  <div class="container">
+    <h2>Service area</h2>
+    <p class="section-lead">Serving small businesses and nonprofits across:</p>
+    <div class="area-list">
+      <div>
+        <div class="county">Chaffee County</div>
+        <div class="towns">Salida, Buena Vista, Poncha Springs</div>
+      </div>
+      <div>
+        <div class="county">Lake County</div>
+        <div class="towns">Leadville</div>
+      </div>
+      <div>
+        <div class="county">Fremont County</div>
+        <div class="towns">Cañon City, Florence, Penrose</div>
+      </div>
+      <div>
+        <div class="county">Gunnison County</div>
+        <div class="towns">Gunnison, Crested Butte, Almont</div>
+      </div>
+      <div>
+        <div class="county">Alamosa County</div>
+        <div class="towns">Alamosa</div>
+      </div>
+    </div>
+    <p class="area-note">Remote work for other Colorado clients on request.</p>
+  </div>
+</section>
+
+<section class="divider-top">
+  <div class="container">
+    <h2>About</h2>
+    <div class="about-bio">
+      <p>Glen Egbert started Egbert Consulting after a decade-plus career building production software — including real-time analytics systems and an early role at a back-office automation startup that later sold for $97 million.</p>
+      <p>He also holds a master's in instructional technology from Penn State and spent years teaching tech to non-technical people. That's why Egbert Consulting leads with training and documentation — you leave knowing how to run what we built.</p>
+      <p>Glen has been part of the Salida community for years — president of the Crest Academy PTO, Chaffee County United soccer coach, Destination Imagination head team coach, and 4-H club leader.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta bg-soft divider-top">
+  <div class="container">
+    <h2>Ready to start?</h2>
+    <div class="cta-row">
+      <button class="btn btn-copy" data-copy="glen@egbertconsulting.com">
+        <span class="btn-label">glen@egbertconsulting.com</span>
+        <span class="btn-icon" aria-hidden="true">⧉</span>
+      </button>
+      <span class="or">or call</span>
+      <a class="phone" href="tel:+17192075376">(719) 207-5376</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <strong>Egbert Consulting</strong> · Salida, Colorado
+    </div>
+    <div class="footer-row">
+      glen@egbertconsulting.com · <a href="tel:+17192075376">(719) 207-5376</a>
+    </div>
+    <div class="footer-row">© 2026 Egbert Consulting</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.btn-copy').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const text = btn.dataset.copy;
+      const labelEl = btn.querySelector('.btn-label');
+      const originalLabel = labelEl.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        // Fallback for older browsers: textarea + execCommand
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        document.body.removeChild(ta);
+      }
+      btn.classList.add('copied');
+      labelEl.textContent = 'Copied to clipboard';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        labelEl.textContent = originalLabel;
+      }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
